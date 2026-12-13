@@ -1,4 +1,5 @@
 const SUPABASE_URL = 'https://ynclkrzwyifuiscznxwd.supabase.co', SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InluY2xrcnp3eWlmdWlzY3pueHdkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMjQwMTUsImV4cCI6MjExMjcwMDAxNX0.bl1esjLahH8LCw5RU5Fo8Y2rjUvdG6J9RfZ2iNCTKWs';
+
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -24,6 +25,7 @@ async function auth() {
     try { me = (await db.auth.getSession()).data.session?.user || null } catch { me = null }
     const a = $('#auth');
     if (!a) return;
+    a.style.cssText = 'display:flex;gap:24px';
     a.innerHTML = me ? `<a href="#" id="out">Logout (${esc(name())})</a>` : '<a href="login.html">Login / Sign Up</a>';
     if (me) $('#out').onclick = async e => { e.preventDefault(); await db.auth.signOut(); location.href = 'index.html' };
 }
@@ -40,11 +42,16 @@ function login() {
 
 async function home() {
     let cat = 'All', q = '';
-    const { data, error } = await db.from('graves').select('*').order('created_at', { ascending: false });
+    const mine = new URLSearchParams(location.search).get('mine');
+    if (mine && !me) { location.href = 'login.html'; return }
+    let qb = db.from('graves').select('*').order('created_at', { ascending: false });
+    if (mine) qb = qb.eq('user_id', me.id);
+    const { data, error } = await qb;
+    if (mine) { $('main>h2').textContent = 'My Graveyard'; $('.sub').textContent = '내가 묻은 꿈과 프로젝트'; }
     if (error) { $('#grid').innerHTML = `<p class="empty">무덤을 불러오지 못했어요: ${esc(error.message)}</p>`; return }
     const draw = () => {
         const list = data.filter(g => (cat === 'All' || g.category === cat) && ((g.title || '') + (g.description || '')).toLowerCase().includes(q));
-        $('#grid').innerHTML = list.length ? list.map(g => `<a class="card" href="grave.html?id=${g.id}"><div class="pic" ${pic(g)}>${g.image ? '' : '✝'}</div><h3>${esc(g.title)}</h3><div class="cat">${esc(g.category)}</div><p>${esc(g.description)}</p><small>Buried ${esc(day(g.burial_date).slice(0, 4))}</small></a>`).join('') : '<p class="empty">아직 묻힌 꿈이 없어요. 첫 무덤을 만들어 보세요.</p>';
+        $('#grid').innerHTML = list.length ? list.map(g => `<a class="card" href="grave.html?id=${g.id}"><div class="pic" ${pic(g)}>${g.image ? '' : '✝'}</div><h3>${esc(g.title)}</h3><div class="cat">${esc(g.category)}</div><p style="font-family:'Noto Serif KR',serif;font-style:italic;color:var(--moss)">${esc(g.epitaph)}</p><small>Buried ${esc(day(g.burial_date).slice(0, 4))}, by ${esc(g.author)}</small></a>`).join('') : '<p class="empty">아직 묻힌 꿈이 없어요. 첫 무덤을 만들어 보세요.</p>';
     };
     $('#filters').innerHTML = CATS.map(c => `<button class="${c === 'All' ? 'on' : ''}">${c === 'All' ? 'All Graves' : c + 's'}</button>`).join('');
     document.querySelectorAll('#filters button').forEach((b, i) => b.onclick = () => { cat = CATS[i]; document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on')); b.classList.add('on'); draw() });
