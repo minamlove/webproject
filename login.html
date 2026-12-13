@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Login</title>
+</head>
+
+<body data-page="login">
+    <nav><a class="logo" href="index.html">DIGITAL GRAVEYARD</a>
+        <div><a href="index.html">Home</a><a href="index.html#graveyard">Explore</a><a href="create.html">Bury</a><span
+                id="auth"></span></div>
+    </nav>
+    <div class="panel">
+        <h1>Login / Sign Up</h1><label for="email">이메일</label><input id="email" type="email" required><label
+            for="pw">비밀번호 (6자 이상)</label><input id="pw" type="password" minlength="6" required><label for="name">사용자 이름
+            (회원가입 시)</label><input id="name" maxlength="20">
+        <div class="row"><button class="btn" id="in">Login</button><button class="btn" id="su">Sign Up</button></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

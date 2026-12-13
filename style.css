@@ -1,0 +1,39 @@
+:root{--bg:#0e1113;--bone:#ddd6c6;--moss:#9fb59a;--stone:#1a1f22;--line:#3a4247;--dim:#8d9591}
+*{box-sizing:border-box;margin:0}
+body{background:#0e1113 center/cover fixed;color:var(--bone);font:16px/1.7 'Noto Sans KR',sans-serif;min-height:100vh}
+h1,h2,h3,.logo{font-family:'Noto Serif KR',Georgia,serif;font-weight:600}
+a{color:inherit;text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;background:rgba(14,17,19,.7)}
+nav div{display:flex;gap:24px}nav a:hover,nav a:focus-visible{color:var(--moss)}
+.logo{font-size:1.15rem;letter-spacing:.08em}
+.hero{text-align:center;padding:14vh 5vw 10vh}
+#weather{color:var(--moss);margin-bottom:18px;min-height:1.7em}
+.hero h1{font-size:clamp(1.8rem,5vw,3.4rem);line-height:1.4;font-weight:400;margin-bottom:36px}
+.btn{display:inline-block;padding:12px 28px;border:1px solid var(--moss);color:var(--moss);background:rgba(14,17,19,.6);cursor:pointer;font:inherit}
+.btn:hover,.btn:focus-visible{background:var(--moss);color:#0e1113}
+main{max-width:1100px;margin:0 auto;padding:0 5vw 80px}
+main>h2{font-size:1.8rem}.sub{color:var(--dim);margin-bottom:24px}
+.tools{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin-bottom:32px}
+#filters{display:flex;gap:8px;flex-wrap:wrap}
+#filters button{background:none;border:1px solid var(--line);color:var(--bone);padding:6px 16px;font:inherit;cursor:pointer}
+#filters button.on,#filters button:hover{border-color:var(--moss);color:var(--moss)}
+input,textarea,select{background:rgba(26,31,34,.9);border:1px solid var(--line);color:var(--bone);padding:10px 12px;font:inherit;width:100%}
+.tools input{width:240px}
+:focus-visible{outline:2px solid var(--moss);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px}
+.card{display:block;background:rgba(26,31,34,.92);border:1px solid var(--line);border-radius:120px 120px 0 0;padding:28px 22px 22px;text-align:center;transition:border-color .2s}
+.card:hover{border-color:var(--moss)}
+.card .pic{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;background:#2a3135 center/cover;display:grid;place-items:center;font-size:2rem;color:var(--dim)}
+.card h3{font-size:1.1rem}.card .cat{color:var(--moss);font-size:.85rem}
+.card p{color:var(--dim);font-size:.92rem;margin:8px 0}.card small{color:var(--dim)}
+.empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:40px}
+footer{text-align:center;color:var(--dim);padding:40px}
+.panel{max-width:640px;margin:40px auto 80px;padding:32px;background:rgba(26,31,34,.93);border:1px solid var(--line)}
+.panel h1{font-size:1.6rem;margin-bottom:20px}
+label{display:block;margin:16px 0 6px;color:var(--dim)}
+.epitaph{font-family:'Noto Serif KR',serif;font-style:italic;font-size:1.25rem;text-align:center;margin:24px 0;color:var(--moss)}
+.big{width:100%;max-height:300px;object-fit:cover;margin-bottom:16px}
+.meta{color:var(--dim)}
+.msg{border-top:1px solid var(--line);padding:12px 0}.msg b{color:var(--moss)}.msg small{color:var(--dim);margin-left:8px}
+.row{display:flex;gap:12px;margin-top:16px}
+@media(max-width:600px){.tools input{width:100%}nav{flex-direction:column;gap:8px}}
